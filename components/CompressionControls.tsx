@@ -52,23 +52,20 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
   };
 
   return (
-    <div className="w-full mt-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 shadow-sm space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="panel compressor-controls">
+      <div className="options-grid">
         {/* Format Selector */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">
+          <label className="eyebrow">
             Target Archive Format
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="option-buttons">
             <button
               type="button"
               disabled={isProcessing}
               onClick={() => handleFormatChange('auto')}
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all ${
-                options.format === 'auto'
-                  ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                  : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
-              } disabled:opacity-50 disabled:cursor-not-allowed`}
+              className="button secondary"
+              aria-pressed={options.format === 'auto'}
             >
               Auto (Smart)
             </button>
@@ -77,11 +74,8 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
               type="button"
               disabled={isProcessing}
               onClick={() => handleFormatChange('zip')}
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all ${
-                options.format === 'zip'
-                  ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                  : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
-              } disabled:opacity-50 disabled:cursor-not-allowed`}
+              className="button secondary"
+              aria-pressed={options.format === 'zip'}
             >
               ZIP Archive
             </button>
@@ -95,17 +89,14 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
                   ? 'GZIP is for single files only. Multi-file archives use ZIP.'
                   : 'Compress single file with GZIP (.gz)'
               }
-              className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all ${
-                options.format === 'gzip'
-                  ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                  : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
-              } disabled:opacity-40 disabled:cursor-not-allowed`}
+              className="button secondary"
+              aria-pressed={options.format === 'gzip'}
             >
               GZIP (.gz)
             </button>
           </div>
 
-          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-2">
+          <p className="muted">
             {options.format === 'auto' &&
               'Auto chooses GZIP for single text files (TXT, JSON, CSV) and ZIP for multiple files or binaries.'}
             {options.format === 'zip' &&
@@ -117,10 +108,10 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
 
         {/* Level Selector */}
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400 mb-2">
+          <label className="eyebrow">
             Compression Level
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="option-buttons">
             {(
               [
                 { id: 'fast', label: 'Fast', desc: 'Level 1: Quick speed' },
@@ -133,18 +124,15 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
                 type="button"
                 disabled={isProcessing}
                 onClick={() => handleLevelChange(lvl.id)}
-                className={`px-3 py-2 text-xs font-medium rounded-lg border transition-all text-center ${
-                  options.level === lvl.id
-                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                    : 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
-                } disabled:opacity-50 disabled:cursor-not-allowed`}
+                className="button secondary"
+                aria-pressed={options.level === lvl.id}
               >
                 {lvl.label}
               </button>
             ))}
           </div>
 
-          <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-2">
+          <p className="muted">
             {options.level === 'fast' && 'Optimized for speed. Lower CPU load.'}
             {options.level === 'balanced' &&
               'Default standard compression. Optimal size-to-time ratio.'}
@@ -155,40 +143,40 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
       </div>
 
       {/* Duplicate files option */}
-      <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
-        <label className="flex items-center gap-2 cursor-pointer select-none">
+      <div className="compressor-setting">
+        <label className="action-row">
           <input
             type="checkbox"
             checked={!!options.allowDuplicates}
             disabled={isProcessing}
             onChange={(e) => handleDuplicateToggle(e.target.checked)}
-            className="w-4 h-4 rounded text-neutral-900 dark:text-neutral-100 border-neutral-300 dark:border-neutral-700 focus:ring-neutral-900 dark:focus:ring-neutral-100"
+
           />
-          <span className="text-xs text-neutral-700 dark:text-neutral-300 font-medium">
+          <span>
             Allow duplicate file entries (auto-renames safely as &quot;name (1).ext&quot;)
           </span>
         </label>
       </div>
 
       {/* Action Buttons Toolbar */}
-      <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="compressor-setting action-row">
         <button
           type="button"
           disabled={isProcessing || filesCount === 0}
           onClick={onClear}
-          className="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+          className="button secondary"
         >
           Clear Files
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="action-row">
           {isProcessing ? (
             <button
               type="button"
               onClick={onCancel}
-              className="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-red-700 dark:text-red-300 bg-red-50 hover:bg-red-100 dark:bg-red-950/40 dark:hover:bg-red-900/60 border border-red-200 dark:border-red-800 transition-colors flex items-center gap-1.5"
+              className="button secondary"
             >
-              <svg className="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+              <svg className="icon-small" viewBox="0 0 20 20" fill="currentColor">
                 <path
                   fillRule="evenodd"
                   d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z"
@@ -201,9 +189,9 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
             <button
               type="button"
               onClick={onRetry}
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-white bg-amber-600 hover:bg-amber-700 transition-colors shadow-sm flex items-center gap-2"
+              className="button secondary"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="icon-small" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -218,10 +206,10 @@ export const CompressionControls: React.FC<CompressionControlsProps> = ({
               type="button"
               disabled={filesCount === 0}
               onClick={onCompress}
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-lg text-white bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 transition-all shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+              className="button primary"
             >
               <svg
-                className="w-4 h-4"
+                className="icon-small"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

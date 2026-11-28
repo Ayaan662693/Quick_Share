@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   FileEntry,
@@ -437,18 +438,19 @@ export default function CompressorPage() {
   const hasFailedFiles = files.some((f) => f.status === 'error');
 
   return (
-    <main className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
+    <main className="site-shell narrow-shell compressor-shell">
+      <header className="site-nav">
+        <Link className="brand" href="/">QuickShare <span>/</span></Link>
+        <nav aria-label="Main navigation"><Link href="/">Send a file ↗</Link></nav>
+      </header>
+      <div>
         {/* Header Section */}
-        <div className="text-center space-y-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-neutral-200/80 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            100% Client-Side Privacy
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+        <div className="compressor-intro">
+          <p className="eyebrow">Client-side compression</p>
+          <h1 className="panel-title">
             Client-Side File Compressor
           </h1>
-          <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          <p>
             Compress single or multiple files into standard ZIP or GZIP archives directly in your browser using high-speed Web Workers. No uploads, no servers, zero telemetry.
           </p>
         </div>
@@ -457,13 +459,13 @@ export default function CompressorPage() {
         {generalError && (
           <div
             role="alert"
-            className="mb-6 p-4 rounded-xl border border-red-200 bg-red-50 dark:border-red-900/60 dark:bg-red-950/40 text-red-900 dark:text-red-200 text-sm flex items-center justify-between"
+            className="notice action-row"
           >
             <span>{generalError}</span>
             <button
               type="button"
               onClick={() => setGeneralError(null)}
-              className="text-xs font-semibold underline ml-4 hover:opacity-80"
+              className="text-button"
             >
               Dismiss
             </button>
@@ -509,25 +511,25 @@ export default function CompressorPage() {
         />
 
         {/* Informational Guidance Section */}
-        <div className="mt-12 p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white/50 dark:bg-neutral-900/30 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 space-y-4">
-          <h3 className="font-semibold text-neutral-900 dark:text-neutral-200">
+        <div className="panel compressor-guide">
+          <h3>
             About Compression Ratios & Formats
           </h3>
-          <ul className="list-disc pl-5 space-y-2">
+          <ul>
             <li>
-              <strong className="text-neutral-800 dark:text-neutral-200">
+              <strong>
                 Text & Code Files:
               </strong>{' '}
               Formats like TXT, JSON, CSV, HTML, CSS, JS, and XML experience high compression ratios (often 50% to 85% size reduction) with GZIP or DEFLATE.
             </li>
             <li>
-              <strong className="text-neutral-800 dark:text-neutral-200">
+              <strong>
                 Pre-compressed Media & Archives:
               </strong>{' '}
               Formats such as JPEG, PNG, WebP, MP4, MP3, PDF, and DOCX already contain optimized entropy or DEFLATE streams. Re-compressing them will yield little to no reduction, or slightly larger headers.
             </li>
             <li>
-              <strong className="text-neutral-800 dark:text-neutral-200">
+              <strong>
                 Privacy Assurance:
               </strong>{' '}
               All compression is performed locally inside your browser using JavaScript Web Workers or native stream transformers. Files never leave your device.

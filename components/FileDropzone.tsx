@@ -59,7 +59,7 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
   };
 
   return (
-    <div className="w-full">
+    <div>
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
@@ -70,29 +70,25 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         onDrop={handleDrop}
         onClick={() => !disabled && inputRef.current?.click()}
         onKeyDown={handleKeyDown}
-        className={`relative flex flex-col items-center justify-center p-8 sm:p-12 text-center rounded-xl border-2 border-dashed transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 ${
-          disabled
-            ? 'opacity-50 cursor-not-allowed bg-neutral-100 dark:bg-neutral-900 border-neutral-300 dark:border-neutral-800'
-            : isDragOver
-            ? 'border-neutral-900 bg-neutral-100 dark:border-neutral-100 dark:bg-neutral-800/80 scale-[1.005]'
-            : 'border-neutral-300 hover:border-neutral-500 bg-neutral-50/70 hover:bg-neutral-100/70 dark:border-neutral-700 dark:bg-neutral-900/40 dark:hover:bg-neutral-800/50'
-        }`}
+        className="drop-target compressor-drop"
+        data-dragging={isDragOver}
       >
         {/* Hidden Native File Input */}
         <input
           ref={inputRef}
           type="file"
           multiple
-          className="hidden"
+          hidden
+
           disabled={disabled}
           onChange={handleFileInputChange}
           aria-hidden="true"
         />
 
         {/* Upload Icon */}
-        <div className="w-14 h-14 mb-4 rounded-full flex items-center justify-center bg-white dark:bg-neutral-800 shadow-sm border border-neutral-200 dark:border-neutral-700 text-neutral-800 dark:text-neutral-200">
+        <div className="upload-mark">
           <svg
-            className="w-7 h-7"
+
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -107,12 +103,12 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
         </div>
 
         {/* Dropzone Headline */}
-        <h3 className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-neutral-100 mb-1">
+        <h3>
           {isDragOver ? 'Drop files here to compress' : 'Drag & drop files here, or browse'}
         </h3>
 
         {/* Limit Specifications */}
-        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 mb-4 max-w-md">
+        <p>
           Supports any documents, images, and text. Up to {limits.maxFiles} files,{' '}
           {formatBytes(limits.maxIndividualSize)} per file (max{' '}
           {formatBytes(limits.maxTotalSize)} batch).
@@ -123,14 +119,14 @@ export const FileDropzone: React.FC<FileDropzoneProps> = ({
           type="button"
           tabIndex={-1}
           disabled={disabled}
-          className="px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-white bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 transition-colors shadow-sm"
+          className="button primary"
         >
           Choose Files
         </button>
 
         {/* Privacy Assurance Pill */}
-        <div className="mt-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60">
-          <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+        <div className="privacy-note">
+          <svg viewBox="0 0 20 20" fill="currentColor">
             <path
               fillRule="evenodd"
               d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z"

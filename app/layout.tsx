@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'QuickShare — Share files instantly. Anywhere. Anytime.',
+  title: 'QuickShare — Drop it. Send it.',
   description:
-    'Send large files securely with a simple link or QR code. No complicated setup, no account required, and 100% private browser-based transfers.',
+    'Share a file with a link or QR code. No account required.',
   keywords: [
     'file sharing',
     'quick share',
@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     'browser file compressor',
   ],
   openGraph: {
-    title: 'QuickShare — Share files instantly. Anywhere. Anytime.',
+    title: 'QuickShare — Drop it. Send it.',
     description:
-      'The fastest way to move files between devices. Free, instant, and private.',
+      'Share a file with a link or QR code. No account required.',
     url: 'https://quickshare.app',
     siteName: 'QuickShare',
     locale: 'en_US',
@@ -36,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+    <html lang="en">
+      <body>
         {children}
       </body>
     </html>
