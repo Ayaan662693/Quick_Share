@@ -24,6 +24,7 @@ import {
   validateFiles,
   triggerDownload,
 } from '../../lib/file-utils';
+import SiteHeader from '../../components/SiteHeader';
 import FileDropzone from '../../components/FileDropzone';
 import FileList from '../../components/FileList';
 import CompressionControls from '../../components/CompressionControls';
@@ -439,10 +440,9 @@ export default function CompressorPage() {
 
   return (
     <main className="site-shell narrow-shell compressor-shell">
-      <header className="site-nav">
-        <Link className="brand" href="/">QuickShare <span>/</span></Link>
-        <nav aria-label="Main navigation"><Link href="/">Send a file ↗</Link></nav>
-      </header>
+      <SiteHeader>
+        <Link className="nav-tool" href="/">Send a file ↗</Link>
+      </SiteHeader>
       <div>
         {/* Header Section */}
         <div className="compressor-intro">

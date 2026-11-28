@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { Clock, Download, FileText } from 'lucide-react';
+import SiteHeader from '../../../components/SiteHeader';
 import ShareActions from '../../../components/ShareActions';
 import { formatTransferSize, readTransferResponse } from '../../../lib/transfer';
 
@@ -57,14 +58,14 @@ export default function TransferPage() {
 
   return (
     <div className="site-shell narrow-shell">
-      <header className="site-nav"><Link className="brand" href="/">QuickShare <span>/</span></Link></header>
+      <SiteHeader />
       <main className="panel detail-panel">
-        <p className="eyebrow">03 / Download</p>
+        <p className="eyebrow">QuickShare transfer</p>
         {!current ? (
           <h1 className="panel-title" role="status">Loading transfer…</h1>
         ) : current.transfer ? (
           <>
-            <h1 className="panel-title">File incoming.</h1>
+            <h1 className="panel-title">Ready to download.</h1>
             <p className="file-name panel-note">
               <FileText size={20} aria-hidden="true" /> {current.transfer.originalName} · {formatTransferSize(current.transfer.size)}
             </p>

@@ -1,13 +1,14 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { ArrowUpRight, Clock, FileText, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, Clock, FileText, Upload } from 'lucide-react';
 import ShareActions from './ShareActions';
 import { formatTransferSize, readTransferResponse } from '../lib/transfer';
 
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 export default function TransferUpload() {
+  const readyTitle = useRef<HTMLHeadingElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const uploadLock = useRef(false);
   const [dragging, setDragging] = useState(false);
@@ -15,6 +16,10 @@ export default function TransferUpload() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [link, setLink] = useState('');
+
+  useEffect(() => {
+    if (link) readyTitle.current?.focus();
+  }, [link]);
 
   function selectFile(files: FileList | null) {
     if (uploadLock.current || !files?.length) return;
@@ -55,11 +60,11 @@ export default function TransferUpload() {
 
   if (link && file) {
     return (
-      <section className="panel transfer-panel" aria-labelledby="share-title">
-        <p className="eyebrow" role="status">02 / Share</p>
-        <h2 className="panel-title" id="share-title">Link ready.</h2>
+      <section className="panel transfer-ready" aria-labelledby="share-title">
+        <p className="eyebrow">Step 02</p>
+        <h2 className="panel-title" id="share-title" ref={readyTitle} tabIndex={-1}>Your link is ready.</h2>
         <p className="file-name">{file.name} · {formatTransferSize(file.size)}</p>
-        <p>Anyone with the link can download for 24 hours.</p>
+        <p>Anyone with your link can download for 24 hours.</p>
         <ShareActions url={link} />
         <button className="text-button" type="button" onClick={() => {
           setLink('');
@@ -71,7 +76,10 @@ export default function TransferUpload() {
 
   return (
     <section className="panel transfer-panel" aria-labelledby="upload-title">
-      <p className="eyebrow">01 / Upload</p>
+      <div className="upload-heading">
+        <p className="eyebrow">Step 01</p>
+        <h2 id="upload-title">Add a file</h2>
+      </div>
       <input
         ref={input}
         type="file"
@@ -98,9 +106,9 @@ export default function TransferUpload() {
         }}
       >
         <span className="upload-mark" aria-hidden="true">
-          {file ? <FileText /> : <ArrowUpRight />}
+          {file ? <FileText /> : <ArrowUp />}
         </span>
-        <h2 id="upload-title" className="file-name">{file ? file.name : 'Drop a file here'}</h2>
+        <h3 className="file-name">{file ? file.name : 'Drop a file here'}</h3>
         <p>{file ? formatTransferSize(file.size) : 'One file, up to 25 MB'}</p>
         {file ? (
           <div className="action-row">
@@ -118,7 +126,7 @@ export default function TransferUpload() {
         )}
       </div>
       {error && <p className="notice" role="alert">{error}</p>}
-      <p className="panel-note"><Clock size={15} aria-hidden="true" /> Links expire after 24 hours.</p>
+      <p className="panel-note"><Clock size={15} aria-hidden="true" /> Your download link expires after 24 hours.</p>
     </section>
   );
 }

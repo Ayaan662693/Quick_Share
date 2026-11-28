@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'QuickShare — Drop it. Send it.',
+  title: 'QuickShare — Send files. Skip the fuss.',
   description:
     'Share a file with a link or QR code. No account required.',
   keywords: [
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     'browser file compressor',
   ],
   openGraph: {
-    title: 'QuickShare — Drop it. Send it.',
+    title: 'QuickShare — Send files. Skip the fuss.',
     description:
       'Share a file with a link or QR code. No account required.',
     url: 'https://quickshare.app',
